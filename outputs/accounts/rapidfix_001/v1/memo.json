@@ -1,0 +1,32 @@
+{
+    "account_id": "rapidfix_001",
+    "company_name": "RapidFix Plumbing and HVAC",
+    "business_hours": {
+        "days": "Monday through Friday",
+        "start": "8 AM",
+        "end": "5 PM",
+        "timezone": "Central Time"
+    },
+    "office_address": "Austin, Texas",
+    "services_supported": [
+        "plumbing repairs",
+        "HVAC maintenance",
+        "emergency leak repairs"
+    ],
+    "emergency_definition": [
+        "Burst pipes",
+        "gas leaks",
+        "no heating during winter"
+    ],
+    "emergency_routing_rules": {
+        "primary_contact": "Mike",
+        "secondary_contact": "Sarah"
+    },
+    "non_emergency_routing_rules": "",
+    "call_transfer_rules": "During an emergency call, transfer to technician Mike first. If he doesn\u2019t answer, call Sarah.",
+    "integration_constraints": "",
+    "after_hours_flow_summary": "After hours, the AI should ask if it is an emergency. If yes, transfer to Mike.",
+    "office_hours_flow_summary": "",
+    "questions_or_unknowns": "",
+    "notes": ""
+}

@@ -1,0 +1,23 @@
+Sales Rep: Thanks for joining the call today. Can you tell me about your business?
+
+Client: Sure. We are RapidFix Plumbing and HVAC based in Austin, Texas.
+
+Sales Rep: What services do you provide?
+
+Client: We handle plumbing repairs, HVAC maintenance, and emergency leak repairs.
+
+Sales Rep: What are your business hours?
+
+Client: We are open Monday through Friday from 8 AM to 5 PM Central Time.
+
+Sales Rep: What counts as an emergency?
+
+Client: Burst pipes, gas leaks, or no heating during winter.
+
+Sales Rep: What should happen during an emergency call?
+
+Client: Transfer the call to our technician Mike first. If he doesn’t answer, call Sarah.
+
+Sales Rep: What happens after business hours?
+
+Client: After hours, the AI should ask if it is an emergency. If yes, transfer to Mike.

@@ -1,0 +1,60 @@
+{
+  "name": "clara_demo_pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8c552f2f-3532-4b81-a6c3-dc5fea04e108",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/process-demo",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"account_id\": \"rapidfix_001\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "0867c6a5-0ac9-47f0-b666-4b12ff653a7c",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f94285fb-6f61-4ae0-b388-12b9012a2097",
+  "meta": {
+    "instanceId": "5314fabfc1f16e26726b8066a6e946ef6d9209e2ea0429d12df98bf47b5b5a1a"
+  },
+  "id": "t5Dj63C1kRDv5QXu",
+  "tags": []
+}

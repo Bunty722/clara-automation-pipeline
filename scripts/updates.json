@@ -1,0 +1,19 @@
+{
+  "business_hours_update": {
+    "saturday": {
+      "start": "9 AM",
+      "end": "1 PM",
+      "timezone": "Central Time"
+    }
+  },
+  "new_emergency_definition": [
+    "water heater failure"
+  ],
+  "emergency_call_routing_update": {
+    "primary_contact": "Mike",
+    "secondary_contact": "Sarah"
+  },
+  "integration_constraints": [
+    "Never create sprinkler repair jobs in ServiceTrade because we don't handle sprinkler systems."
+  ]
+}

@@ -1,0 +1,19 @@
+Onboarding Specialist: Thanks for joining the onboarding session. We want to confirm your business details.
+
+Client: Sure.
+
+Onboarding Specialist: Are your business hours still Monday through Friday 8 AM to 5 PM?
+
+Client: Actually we are now also open Saturdays from 9 AM to 1 PM Central Time.
+
+Onboarding Specialist: Understood. Are there any additional emergency situations we should recognize?
+
+Client: Yes, please add "water heater failure" as an emergency case.
+
+Onboarding Specialist: And for emergency call routing, should we still call Mike first?
+
+Client: Yes. First call Mike. If he doesn't answer, call Sarah. If neither answer, the AI should inform the caller that a technician will call them back shortly.
+
+Onboarding Specialist: Any integration restrictions?
+
+Client: Yes. Never create sprinkler repair jobs in ServiceTrade because we don't handle sprinkler systems.

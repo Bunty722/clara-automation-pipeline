@@ -1,0 +1,50 @@
+{
+    "business_hours": {
+        "old": {
+            "days": "Monday through Friday",
+            "start": "8 AM",
+            "end": "5 PM",
+            "timezone": "Central Time"
+        },
+        "new": {
+            "days": "Monday through Friday",
+            "start": "8 AM",
+            "end": "5 PM",
+            "timezone": "Central Time",
+            "saturday": {
+                "start": "9 AM",
+                "end": "1 PM",
+                "timezone": "Central Time"
+            }
+        }
+    },
+    "emergency_definition": {
+        "old": [
+            "Burst pipes",
+            "gas leaks",
+            "no heating during winter"
+        ],
+        "new": [
+            "Burst pipes",
+            "gas leaks",
+            "no heating during winter",
+            "water heater failure"
+        ]
+    },
+    "emergency_routing_rules": {
+        "old": {
+            "primary_contact": "Mike",
+            "secondary_contact": "Sarah"
+        },
+        "new": {
+            "primary_contact": "Mike",
+            "secondary_contact": "Sarah"
+        }
+    },
+    "integration_constraints": {
+        "old": "",
+        "new": [
+            "Never create sprinkler repair jobs in ServiceTrade because we don't handle sprinkler systems."
+        ]
+    }
+}
