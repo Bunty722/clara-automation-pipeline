@@ -1,199 +1,317 @@
-# Clara Automation Pipeline — Demo Call → Retell Agent
+# Clara Automation Pipeline
 
-## Overview
+### Demo Call → Retell Agent Draft → Onboarding Updates
 
-This project implements an **end-to-end automation pipeline** that converts demo call transcripts into a **Retell AI agent configuration**, and later updates the configuration based on onboarding calls.
+This project implements a **zero-cost automation pipeline** that converts demo call transcripts into a **Retell AI agent configuration**, and later updates that configuration based on onboarding calls.
 
-The system is built entirely using **zero-cost tools** and is designed to be **reproducible, automated, and versioned**.
+The system automatically:
+
+1. Extracts structured business information from demo calls
+2. Generates a **Retell Agent Draft Specification**
+3. Applies onboarding updates
+4. Produces **versioned agent configurations (v1 → v2)**
+5. Tracks configuration changes with a changelog
+
+The pipeline is designed to be **automated, reproducible, and scalable**, while strictly using **free-tier tools**.
 
 ---
 
 # Architecture
 
-Demo Call Pipeline:
+## Demo Call Pipeline
 
+```
 Demo Transcript
-↓
+      ↓
 Gemini Extraction
-↓
+      ↓
 Account Memo JSON
-↓
+      ↓
 Agent Spec Generator
-↓
-Retell Agent Draft
+      ↓
+Retell Agent Draft (v1)
+```
 
-Onboarding Pipeline:
+## Onboarding Pipeline
 
+```
 Onboarding Transcript
-↓
+      ↓
 Gemini Extraction
-↓
+      ↓
 Updates JSON
-↓
+      ↓
 Apply Updates
-↓
+      ↓
 Memo v2
-↓
+      ↓
 Agent Spec v2
-↓
+      ↓
 Changelog
+```
 
-Automation Layer:
+## Automation Layer
 
+```
 n8n Workflow
-↓
+      ↓
 FastAPI Endpoint
-↓
+      ↓
 Pipeline Execution
+```
+
+The automation layer allows the entire pipeline to run **end-to-end using a single workflow execution**.
 
 ---
 
 # Technologies Used
 
-Python – core pipeline
-FastAPI – API endpoints
-n8n – automation workflow
-Gemini API – transcript extraction
-Docker – running n8n locally
+| Technology        | Purpose                                  |
+| ----------------- | ---------------------------------------- |
+| Python            | Core pipeline scripts                    |
+| FastAPI           | API server to trigger pipeline           |
+| n8n               | Workflow automation orchestrator         |
+| Google Gemini API | Extract structured data from transcripts |
+| Docker            | Running n8n locally                      |
+| JSON              | Structured data storage                  |
 
-All tools used in this project operate on **free tiers**.
+All components are **free-tier compatible**, satisfying the assignment's zero-cost constraint.
 
 ---
 
 # Project Structure
 
+```
 clara-automation-pipeline
-
-dataset
-├ demo_calls
-└ onboarding_calls
-
-outputs
-└ accounts
-└ rapidfix_001
-├ v1
-│ ├ memo.json
-│ └ agent_spec.json
-└ v2
-├ memo.json
-├ agent_spec.json
-└ changes.json
-
-scripts
-├ extract_account_memo.py
-├ extract_onboarding_updates.py
-├ apply_onboarding_updates.py
-├ generate_agent_spec.py
-└ api_server.py
-
-workflows
-└ n8n_pipeline.json
-
-.env.example
-README.md
+│
+├── dataset
+│   ├── demo_calls
+│   └── onboarding_calls
+│
+├── outputs
+│   └── accounts
+│       └── rapidfix_001
+│           ├── v1
+│           │   ├── memo.json
+│           │   └── agent_spec.json
+│           │
+│           └── v2
+│               ├── memo.json
+│               ├── agent_spec.json
+│               └── changes.json
+│
+├── scripts
+│   ├── extract_account_memo.py
+│   ├── extract_onboarding_updates.py
+│   ├── apply_onboarding_updates.py
+│   ├── generate_agent_spec.py
+│   └── api_server.py
+│
+├── workflows
+│   └── n8n_pipeline.json
+│
+├── .env.example
+└── README.md
+```
 
 ---
 
 # Setup Instructions
 
-## 1 Install Python Environment
+## 1. Clone Repository
 
-Create environment
-
-conda create -n clara-pipeline python=3.10
-conda activate clara-pipeline
-
-Install dependencies
-
-pip install fastapi uvicorn python-dotenv google-genai
+```
+git clone https://github.com/YOUR_USERNAME/clara-automation-pipeline.git
+cd clara-automation-pipeline
+```
 
 ---
 
-## 2 Configure Gemini API
+# 2. Create Python Environment
 
-Create a `.env` file in project root.
+Using conda:
+
+```
+conda create -n clara-pipeline python=3.10
+conda activate clara-pipeline
+```
+
+Install dependencies:
+
+```
+pip install fastapi uvicorn python-dotenv google-genai
+```
+
+---
+
+# 3. Configure Gemini API
+
+Create a `.env` file in the project root.
 
 Example:
 
+```
 GEMINI_API_KEY=your_api_key_here
+```
+
+The pipeline uses this API key to extract structured information from transcripts.
 
 ---
 
-## 3 Run API Server
+# 4. Start the API Server
 
-Navigate to scripts folder
+Navigate to the scripts folder:
 
+```
+cd scripts
+```
+
+Run:
+
+```
 python api_server.py
+```
 
-Server will start on
+Server will start at:
 
+```
 http://localhost:8000
+```
+
+Test in browser:
+
+```
+http://localhost:8000
+```
+
+You should see:
+
+```
+{"message":"Clara Automation Pipeline API running"}
+```
 
 ---
 
-## 4 Run n8n Automation
+# 5. Start n8n Automation
 
-Start n8n using Docker:
+Run n8n using Docker:
 
+```
 docker run -it --rm -p 5678:5678 -v C:\n8n-data:/home/node/.n8n n8nio/n8n
+```
 
-Open browser:
+Open in browser:
 
+```
 http://localhost:5678
+```
 
-Import workflow:
+Import the workflow:
 
+```
 workflows/n8n_pipeline.json
+```
 
 ---
 
-# Example Outputs
+# Running the Pipeline
 
-## Account Memo v1
+Once the workflow is loaded in n8n:
 
-Generated from demo transcript.
+1. Click **Execute Workflow**
+2. n8n calls the FastAPI endpoint
+3. The pipeline automatically:
 
-outputs/accounts/rapidfix_001/v1/memo.json
+   * Extracts account data
+   * Generates agent configuration
+   * Saves outputs
 
-## Agent Spec v1
+---
 
-Initial Retell agent configuration.
+# Output Artifacts
 
-outputs/accounts/rapidfix_001/v1/agent_spec.json
+The pipeline produces structured outputs per account.
 
-## Account Memo v2
+### v1 Outputs (Demo Call)
 
-Updated configuration after onboarding call.
+```
+outputs/accounts/<account_id>/v1/
+```
 
-outputs/accounts/rapidfix_001/v2/memo.json
+Files:
 
-## Changelog
+```
+memo.json
+agent_spec.json
+```
 
-Version diff between v1 and v2.
+### v2 Outputs (After Onboarding)
 
-outputs/accounts/rapidfix_001/v2/changes.json
+```
+outputs/accounts/<account_id>/v2/
+```
+
+Files:
+
+```
+memo.json
+agent_spec.json
+changes.json
+```
+
+---
+
+# Versioning and Change Tracking
+
+The pipeline maintains configuration history.
+
+Example:
+
+```
+v1 → Initial agent configuration
+v2 → Updated configuration after onboarding
+```
+
+`changes.json` records differences between versions.
+
+---
+
+# Retell Agent Draft
+
+The generated **Agent Spec JSON** contains:
+
+* Agent name
+* Voice configuration
+* System prompt
+* Business hours flow
+* After-hours flow
+* Call transfer rules
+* Emergency handling logic
+
+This specification can be imported into **Retell AI** to create the conversational agent.
 
 ---
 
 # Limitations
 
-Current version processes one account at a time.
+Current version processes **one account at a time**.
 
-Future improvements could include:
+Possible future improvements:
 
-Batch processing multiple accounts
-Dashboard for account management
-Direct Retell API integration
+* Batch processing for multiple accounts
+* UI dashboard for account management
+* Direct Retell API integration
+* Automated dataset ingestion
 
 ---
 
 # Demo
 
-A short Loom video demonstrates:
+A Loom demo video demonstrates:
 
-Running the n8n workflow
-Generating v1 agent configuration
-Updating to v2 after onboarding
+1. Running the n8n workflow
+2. Generating the v1 agent configuration
+3. Updating the agent to v2 after onboarding
 
 ---
 
